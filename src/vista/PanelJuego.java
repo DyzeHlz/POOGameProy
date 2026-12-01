@@ -86,6 +86,9 @@ public class PanelJuego extends JPanel implements ActionListener, KeyListener  {
         g2.setFont(new Font("SansSerif", Font.BOLD, 16));
         g2.drawString("Puntaje: " + nave.getPuntaje(), 15, 25);
         g2.drawString("Vidas: " + nave.getVidas(), getWidth() - 100, 25);
+        String textoNivel = "Nivel " + motor.getNivel();
+        int anchoTexto = g2.getFontMetrics().stringWidth(textoNivel);
+        g2.drawString(textoNivel, (getWidth() - anchoTexto) / 2, 25);
     }
 
     // ------------------------------------------------------------------

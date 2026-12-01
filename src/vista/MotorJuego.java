@@ -30,6 +30,7 @@ public class MotorJuego {
     private GestorPuntajesArchivo gestorArchivo;
     private int anchoEscenario;
     private int altoEscenario;
+    private int nivel; 
     private boolean juegoTerminado;
  // Prepara las listas y el archivo, carga los puntajes y deja lista la primera partida
     public MotorJuego(int ancho, int alto) {
@@ -53,6 +54,7 @@ public class MotorJuego {
         entidades.clear();
         proyectiles.clear();
         juegoTerminado = false;
+        nivel = 1;
         generarOleadaEnemigos();
     }
 
@@ -95,6 +97,7 @@ public class MotorJuego {
             return;
         }
         if (!hayEnemigos()) {
+            nivel++;
             generarOleadaEnemigos();
         }
         if (Math.random() < 0.004) {
@@ -121,11 +124,9 @@ public class MotorJuego {
      * bloque y, además, torretas. Con más puntaje, la oleada es mayor.
      */
     public void generarOleadaEnemigos() {
-        int nivel = jugador.getPuntaje() / 500;
         int separacion = 60;
-
         // Fila de formación (todos rebotan a la vez, como un bloque)
-        int n = Math.min(4 + nivel, 8);
+        int n = Math.min(3 + nivel, 20);
         int anchoBloque = (n - 1) * separacion + 30;
         int x0 = (anchoEscenario - anchoBloque) / 2;
         for (int i = 0; i < n; i++) {
@@ -135,7 +136,7 @@ public class MotorJuego {
         }
 
         // Torretas
-        int t = Math.min(1 + nivel / 2, 3);
+        int t = Math.min(1 + (nivel - 1) / 2, 6);
         for (int k = 0; k < t; k++) {
             int x = anchoEscenario * (k + 1) / (t + 1) - 18;
             entidades.add(new EnemigoTorreta(x, -25, 150));
@@ -283,6 +284,10 @@ public class MotorJuego {
 
     public NaveJugador getJugador() {
         return jugador;
+    }
+    
+    public int getNivel() {
+    return nivel;
     }
 
     public boolean isJuegoTerminado() {
