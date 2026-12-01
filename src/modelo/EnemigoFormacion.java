@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package modelo;
-
 import java.awt.Color;
 import java.awt.Graphics;
 /** Enemigo que patrulla de lado a lado; al tocar un borde cambia de dirección y baja. */

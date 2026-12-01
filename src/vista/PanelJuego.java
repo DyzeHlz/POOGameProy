@@ -122,7 +122,6 @@ public class PanelJuego extends JPanel implements ActionListener, KeyListener  {
     // ------------------------------------------------------------------
     // Teclado
     // ------------------------------------------------------------------
-
     @Override
     public void keyPressed(KeyEvent e) {
         int k = e.getKeyCode();

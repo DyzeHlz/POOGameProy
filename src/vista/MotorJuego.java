@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package vista;
-
 import estructuras.GestorPuntajesArchivo;
 import estructuras.ListaSimplePuntajes;
 import estructuras.PuntajeJugador;
@@ -22,7 +21,7 @@ import modelo.Proyectil;
  *
  * @author Carlos
  */
-public class MotorJuego {
+    public class MotorJuego {
     private NaveJugador jugador;
     private ArrayList<Entidad> entidades;
     private ArrayList<Proyectil> proyectiles;

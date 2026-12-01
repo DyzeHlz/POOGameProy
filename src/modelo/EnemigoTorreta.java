@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package modelo;
-
 import interfaces.Disparador;
 import java.awt.Color;
 import java.awt.Graphics;
